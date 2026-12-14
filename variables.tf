@@ -30,7 +30,7 @@ variable "delay_seconds" {
 
   validation {
     condition     = var.delay_seconds == null ? true : (var.delay_seconds >= 0 && var.delay_seconds <= 900)
-    error_message = "delay_seconds must be between 0 and 900."
+    error_message = "The delay_seconds value must be between 0 and 900."
   }
 }
 
