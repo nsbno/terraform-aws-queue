@@ -29,7 +29,7 @@ variable "delay_seconds" {
   default = null
 
   validation {
-    condition     = var.delay_seconds == null || (var.delay_seconds >= 0 && var.delay_seconds <= 900)
+    condition     = var.delay_seconds == null ? true : (var.delay_seconds >= 0 && var.delay_seconds <= 900)
     error_message = "delay_seconds must be between 0 and 900."
   }
 }
