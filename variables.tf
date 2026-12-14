@@ -22,6 +22,18 @@ variable "visibility_timeout" {
   default = null
 }
 
+variable "delay_seconds" {
+  description = "The time in seconds that the delivery of all messages in the queue will be delayed (0-900). If not set, the AWS default (0) is used."
+
+  type    = number
+  default = null
+
+  validation {
+    condition     = var.delay_seconds == null || (var.delay_seconds >= 0 && var.delay_seconds <= 900)
+    error_message = "delay_seconds must be between 0 and 900."
+  }
+}
+
 variable "max_tries_before_sending_to_dlq" {
   description = "How many times should the message be retried before sending it to the DLQ?"
 

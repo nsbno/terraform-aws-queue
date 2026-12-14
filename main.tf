@@ -5,6 +5,7 @@ resource "aws_sqs_queue" "this" {
   fifo_throughput_limit       = var.is_fifo ? var.fifo_throughput_limit : null
   content_based_deduplication = var.content_based_deduplication
   visibility_timeout_seconds  = var.visibility_timeout
+  delay_seconds               = var.delay_seconds
   sqs_managed_sse_enabled     = true
   receive_wait_time_seconds   = var.long_poll_time_seconds
   message_retention_seconds   = var.message_retention_seconds
